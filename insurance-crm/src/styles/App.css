@@ -1,0 +1,945 @@
+/* Resizable Table Styling */
+.resizable-table {
+  background-color: white;
+  border-radius: 10px;
+  overflow: hidden;
+  border: 1px solid #ddd;
+  min-width: 1400px;
+  width: max-content;
+}
+
+.table-header-row,
+.table-row {
+  display: grid;
+  min-height: 50px;
+  height: 50px;
+  border-bottom: 1px solid #ddd;
+}
+
+.table-header-row {
+  background-color: #4766ad;
+}
+
+.table-row:hover {
+  background-color: #f0f8ff;
+}
+
+.table-header-cell-wrapper,
+.table-row-cell-wrapper {
+  position: relative;
+  display: flex;
+  align-items: stretch;
+}
+
+.table-header-cell,
+.table-row-cell {
+  display: flex;
+  align-items: center;
+  padding: 8px;
+  border-right: 1px solid #ddd;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  box-sizing: border-box;
+  height: 50px;
+  width: 100%;
+  flex: 1;
+}
+
+.table-header-cell {
+  background-color: #4766ad;
+  color: white;
+  font-weight: bold;
+}
+
+.table-header-cell .mainHeader {
+  background-color: transparent;
+  color: white;
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  padding: 0;
+}
+
+.table-row-cell .clientCell {
+  width: 100%;
+  padding: 0;
+  border: none;
+  background: transparent;
+}
+
+.table-row-cell .firstClientCell {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* Resize Handle Styling */
+.resize-handle {
+  position: absolute;
+  right: 0;
+  top: 0;
+  bottom: 0;
+  width: 4px;
+  background-color: #ccc;
+  cursor: col-resize;
+  transition: background-color 0.2s;
+  z-index: 10;
+}
+
+.resize-handle:hover {
+  background-color: #4766ad;
+}
+
+.resize-handle:active,
+.resize-handle.resizing {
+  background-color: #2d3a4a;
+}
+
+/* Responsive adjustments for resizable table */
+@media (max-width: 767px) {
+  .resizable-table {
+    overflow-x: auto;
+  }
+  
+  .table-header-group,
+  .table-row-group {
+    min-width: 800px;
+  }
+}
+
+/* Import message styling */
+.import-message {
+  margin-bottom: 1rem;
+  padding: 0.75rem;
+  border-radius: 0.25rem;
+  font-weight: 500;
+}
+
+.import-message.success {
+  background-color: #d4edda;
+  border-color: #c3e6cb;
+  color: #155724;
+}
+
+.import-message.error {
+  background-color: #f8d7da;
+  border-color: #f5c6cb;
+  color: #721c24;
+}
+
+/* Error styling for form validation */
+.addClientInputField.error {
+  border: 2px solid #dc3545;
+  background-color: #f8d7da;
+}
+
+.error-text {
+  color: #dc3545;
+  font-size: 0.8rem;
+  margin-top: 2px;
+  display: block;
+}
+
+.success-message {
+  margin-bottom: 1rem;
+  padding: 0.75rem;
+  border-radius: 0.25rem;
+}
+
+/* Modal styling */
+.modal-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background-color: rgba(0, 0, 0, 0.5);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 1000;
+}
+
+.modal-content {
+  background-color: white;
+  padding: 20px;
+  border-radius: 8px;
+  min-width: 300px;
+  text-align: center;
+  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+}
+
+.modal-actions {
+  margin-top: 20px;
+  display: flex;
+  gap: 10px;
+  justify-content: center;
+}
+
+.modal-button {
+  padding: 8px 16px;
+  color: white;
+  border: none;
+  border-radius: 4px;
+  cursor: pointer;
+  font-size: 14px;
+  font-weight: 500;
+  transition: background-color 0.2s ease;
+}
+
+.modal-button.cancel {
+  background-color: #6c757d;
+}
+
+.modal-button.cancel:hover {
+  background-color: #5a6268;
+}
+
+.modal-button.delete {
+  background-color: #dc3545;
+}
+
+.modal-button.delete:hover {
+  background-color: #c82333;
+}
+
+.success-message {
+  background: #d4edda;
+  border: 1px solid #c3e6cb;
+  color: #155724;
+  padding: 10px;
+  border-radius: 5px;
+  margin-bottom: 10px;
+}
+
+/* Sidebar Styles */
+.search-section {
+  margin-bottom: 20px;
+}
+
+.search-input-container {
+  display: flex;
+  gap: 5px;
+  margin-top: 5px;
+}
+
+.search-input-container input {
+  flex: 1;
+  padding: 6px 8px;
+  border-radius: 4px;
+  border: 1px solid #ccc;
+}
+
+.search-btn {
+  padding: 6px 12px;
+  background-color: #4766ad;
+  color: white;
+  border: none;
+  border-radius: 4px;
+  cursor: pointer;
+  font-size: 0.9rem;
+}
+
+.clear-filters-btn {
+  margin-bottom: 15px;
+  padding: 8px 12px;
+  color: white;
+  border: none;
+  border-radius: 4px;
+  font-size: 0.9rem;
+  width: 100%;
+  transition: background-color 0.2s ease;
+}
+
+.clear-filters-btn.active {
+  background-color: #dc3545;
+  cursor: pointer;
+  opacity: 1;
+}
+
+.clear-filters-btn.inactive {
+  background-color: #6c757d;
+  cursor: not-allowed;
+  opacity: 0.6;
+}
+
+/* Disabled button styling */
+button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+/* Phones < 767px  */
+@media (max-width: 767px) {
+  /* Disable scrolling right */
+  body, html {
+    overflow-x: hidden;
+  }
+
+  /* Main flex container */
+  .flexContainer {
+    flex-direction: column;
+    gap: 1rem;
+    margin-left: 0;
+    margin-right: 0;
+    padding-bottom: 1rem;
+    padding-left: 0;
+    padding-right: 0;
+    padding-top: 1rem;
+    width: 100%;
+  }
+
+  /* Client action buttons*/
+  .clientActionsBar {
+    align-items: stretch;
+    background-color: #e0e0e0;
+    flex-direction: column;
+    gap: 0.5rem;
+    padding: 0.5rem;
+  }
+  .clientActionsBar button {
+    width: 100%;
+  }
+
+  /* Client table header and row layout*/
+  .flexBoxHeader,
+  .flexBoxClient {
+    display: block;
+    height: auto;
+    white-space: normal;
+    width: 100%;
+  }
+  .flexBoxHeader > div,
+  .flexBoxClient > div {
+    border: none;
+    display: block;
+    padding: 0.5rem;
+    width: 100%;
+  }
+
+  /* Client cell */
+  .clientCell {
+    min-width: unset;
+    overflow: visible;
+    white-space: normal;
+  }
+
+  /* Add Client and Add Follow Up containers */
+  .addClientRow,
+  .addClientFollowUp {
+    background-color: white;
+    display: block;
+    padding: 0.5rem;
+  }
+  .addClientRow form,
+  .addClientFollowUp form {
+    background-color: white;
+    border-radius: 10px;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    min-height: 300px;
+  }
+
+  /* Top navigation links*/
+  .topnav a {
+    display: block;
+    float: none;
+    padding: 12px;
+    text-align: left;
+    width: 100%;
+  }
+
+  /* Client list scroll behavior*/
+  .clientBox {
+    overflow-x: hidden;
+  }
+
+  /* Filter box adjustments*/
+  .filterClientsBox {
+    height: auto !important;
+    max-width: 100% !important;
+    min-width: 0 !important;
+    overflow-y: visible !important;
+  }
+
+  /* Add Client Follow Up container tweaks*/
+  .addClientFollowUp {
+    height: auto !important;
+    max-height: none;
+    min-height: 0;
+    overflow-x: unset !important;
+    overflow-y: unset !important;
+  }
+
+  /* Add Client/Add Follow Up input fields*/
+  .addClientRow form input,
+  .addClientFollowUp form input {
+    border-radius: 0.5rem;
+    box-sizing: border-box;
+    display: block;
+    font-size: 1rem;
+    margin-left: auto;
+    margin-right: auto;
+    max-width: 400px;
+    min-height: 2.5rem;
+    padding: 0.5rem 0.75rem;
+    width: 96%;
+  }
+
+  /* Add Client/Add Follow Up labels*/
+  .addClientRow form label,
+  .addClientFollowUp form label {
+    color: #2d3a4a;
+    display: inline-block;
+    font-size: 1rem;
+    font-weight: bold;
+    margin-bottom: 0;
+    margin-right: 0.5rem;
+    min-width: 90px;
+    white-space: nowrap;
+    width: auto;
+  }
+
+  /* Add Follow Up button centering*/
+  .addClientFollowUp .addClientMainButtonCell {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    width: 100%;
+    margin-top: 1.5rem;
+    order: 99;
+  }
+  .addClientFollowUp .addClientMainButton {
+    max-width: 400px;
+    width: 100%;
+    margin-right: 3rem;
+    border-radius: 0.75rem;
+    font-size: 1.1rem;
+    font-weight: bold;
+    letter-spacing: 0.03em;
+    min-height: 3.25rem;
+    display: block;
+  }
+
+  /* Add Client/FollowUp Main Button */
+  .addClientMainButton {
+    border-radius: 0.75rem;
+    display: block;
+    font-size: 1.1rem;
+    font-weight: bold;
+    letter-spacing: 0.03em;
+    min-height: 3.25rem;
+    width: 90%;
+  }
+  /* Add Client/FollowUp Main Button Cell */
+  .addClientMainButtonCell {
+    margin-top: 1.5rem;
+    order: 99;
+  }
+
+  /* Add Client form row layout*/
+  .addClientRow form .newClientCell {
+    align-items: center;
+    display: flex;
+    gap: 0.5rem;
+    margin-bottom: 0.5rem;
+    width: 100%;
+  }
+  .addClientRow form .newClientCell label,
+  .addClientFollowUp form .newClientCell label {
+    align-items: center;
+    color: #2d3a4a;
+    display: flex;
+    font-size: 1rem;
+    font-weight: 600;
+    margin-bottom: 0;
+    width: 90%;
+  }
+
+  /* Add Client/FollowUp Input Fields utility class */
+  .addClientInputField {
+    border-radius: 0.5rem;
+    box-sizing: border-box;
+    display: block;
+    font-size: 1rem;
+    margin: 0;
+    min-height: 2.5rem;
+    width: 100%;
+  }
+}
+
+/* Normal Screens > 768px  */
+@media (min-width: 768px) {
+  /* Main flex container for desktop */
+  .flexContainer {
+    flex-direction: row;
+    gap: 0.5rem;
+    margin: 0 auto;
+    padding-bottom: .5rem;
+    padding-top: .5rem;
+    width: 100%;
+  }
+  /* Filter box */
+  .filterClientsBox {
+    background: #fff;
+    border-radius: 1rem;
+    flex: 0 0 320px;
+  }
+  /* Client content wrapper*/
+  .client-content-wrapper {
+    display: flex;
+    flex-direction: column;
+    flex: 1 1 0%;
+    gap: 1rem;
+    min-width: 0;
+    width: auto;
+  }
+}
+
+/*  General Styles  */
+body {
+  background-color: rgb(231, 231, 231);
+  font-family: "Nunito Sans", Arial, sans-serif;
+  font-size: 16px;
+  font-weight: 300;
+  
+}
+h1, h2, h3{
+      color: #4766ad;
+}
+
+.firstClientCell input[type="checkbox"] {
+  margin-left: 2rem;
+  transform: scale(1.2);
+}
+
+main {
+  border-radius: 1rem;
+  margin-bottom: 1rem;
+  margin: 0 auto;
+  width: 100%;
+}
+
+header {
+  background-color: hwb(210 0% 50%);
+  margin-bottom: 1rem;
+  margin: 0 auto;
+  padding: 1rem;
+  text-align: center;
+  width: 100%;
+}
+
+footer {
+  background-color: white;
+  border-radius: 1rem;
+  height: 5vh;
+  margin-top: 10px;
+  padding-left: .5rem;
+  padding-top: .5rem;
+  width: 100%;
+  box-sizing: border-box;
+}
+
+/*  Navbar  */
+.topnav {
+  background-color: #323949;
+  border-radius: 10px;
+  margin-bottom: 10px;
+  overflow: hidden;
+}
+.topnav a, .topnav .nav-button {
+  color: #f2f2f2;
+  float: left;
+  font-size: 17px;
+  padding: 14px 16px;
+  text-align: center;
+  text-decoration: none;
+  background: none;
+  border: none;
+  cursor: pointer;
+  font-family: inherit;
+}
+.topnav a.active, .topnav .nav-button.active {
+  background-color: #4766ad;
+}
+.topnav a:hover:not(.noHover), .topnav .nav-button:hover:not(.noHover) {
+  background-color: white;
+  color: black;
+}
+
+
+/*  Flex Layouts  */
+.flexContainer {
+  display: flex;
+  gap: 20px;
+  height: auto;
+  margin-bottom: 0;
+  width: 100%;
+}
+.client-content-wrapper {
+  display: flex;
+  flex-direction: column;
+  flex: 3;
+  gap: 1rem;
+  min-width: 0;
+  overflow: hidden;
+}
+.filterClientsBox {
+  background-color: white;
+  border-radius: 10px;
+  flex: 1 3 auto;
+  height: 85vh;
+  max-width: 400px;
+  min-width: 250px;
+  overflow: hidden;
+  padding: 1rem;
+  display: flex;
+  flex-direction: column;
+}
+
+/* Sticky header section */
+.sidebar-header-sticky {
+  position: sticky;
+  top: 0;
+  background-color: white;
+  z-index: 10;
+  padding-bottom: 15px;
+  border-bottom: 1px solid #dee2e6;
+  margin-bottom: 15px;
+}
+
+/* Scrollable content section */
+.sidebar-content-scrollable {
+  flex: 1;
+  overflow-y: auto;
+  padding-right: 5px;
+}
+
+/* Scrollbar styling for webkit browsers */
+.sidebar-content-scrollable::-webkit-scrollbar {
+  width: 6px;
+}
+
+.sidebar-content-scrollable::-webkit-scrollbar-track {
+  background: #f1f1f1;
+  border-radius: 3px;
+}
+
+.sidebar-content-scrollable::-webkit-scrollbar-thumb {
+  background: #888;
+  border-radius: 3px;
+}
+
+.sidebar-content-scrollable::-webkit-scrollbar-thumb:hover {
+  background: #555;
+}
+
+/* Sidebar Button Styling */
+.clear-filters-btn {
+  transition: background-color 0.2s ease, opacity 0.2s ease;
+}
+
+.clear-filters-btn:hover:not(:disabled) {
+  background-color: #c82333 !important;
+}
+
+.clear-filters-btn:disabled {
+  opacity: 0.6 !important;
+  cursor: not-allowed !important;
+  background-color: #6c757d !important;
+}
+
+.clear-filters-btn:disabled:hover {
+  background-color: #6c757d !important;
+}
+
+.search-btn {
+  transition: background-color 0.2s ease;
+}
+
+.search-btn:hover {
+  background-color: #3a5ca8 !important;
+}
+
+.search-input-container input:focus {
+  outline: none;
+  border-color: #4766ad;
+  box-shadow: 0 0 0 2px rgba(71, 102, 173, 0.2);
+}
+
+/*  Client Box */
+.clientBox {
+  background-color: white;
+  border-radius: 10px;
+  flex: 10 1 auto;
+  height: 50vh;
+  overflow: hidden;
+  min-width: 0;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+}
+.appointments {
+  height: 65vh;
+}
+
+/*  Dropdowns & Inputs  */
+#clientNameDropdown {
+  display: block;
+  margin-left: auto;
+  margin-right: auto;
+  margin-right:2em;
+  width: 100%;
+}
+.flexBoxHeader, .labelForDropdown {
+  display: flex;
+  font-weight: bold;
+
+}
+.mainHeader{
+    background-color: #4766ad;
+
+}
+.newClientCell label {
+  color: #2d3a4a;
+  display: block;
+  font-weight: bold;
+  margin-bottom: 0.25rem;
+}
+.newClientCell input {
+  border-radius: 0.25rem;
+  border: 1px solid #ccc;
+  padding: 0.25rem;
+  width: 100%;
+}
+
+/*  Table Header & Row  */
+.flexBoxHeader > div {
+  border-bottom: 1px solid rgb(96 139 168);
+  border-right: 1px solid rgb(96 139 168);
+  flex-direction: row;
+  flex: 1;
+  padding: 1rem;
+  color: white;
+
+}
+.addClientRow{
+  background-color: white;
+    border-radius: 10px;
+
+}
+.flexBoxClient  {
+  border-radius: 10px;
+  display: flex;
+}
+.flexBoxClient > div {
+  border-radius: 0;
+  flex-direction: row;
+  flex: 1;
+  padding: 1rem;
+}
+.clientRows .flexBoxClient:hover {
+  background-color: #f0f8ff;
+}
+
+/*  Client Cell Styles  */
+/* Remove min-width constraints for resizable table cells */
+.resizable-table .table-row-cell.clientCell {
+  min-width: unset;
+  flex: unset;
+  padding: 8px;
+  overflow: hidden;
+  white-space: nowrap;
+  width: 100%;
+}
+
+.resizable-table .table-row-cell.firstClientCell {
+  min-width: unset;
+  width: 100%;
+}
+.clientCell.email {
+  min-width: 175px;
+}
+.clientCell.age {
+  min-width: 75px;
+}
+.clientCell input[type="checkbox"] {
+  margin: auto;
+  transform: scale(1.2);
+}
+
+/*  Add Client Row/FollowUp  */
+.addClientFollowUp {
+  background-color: white;
+  border-radius: 1rem;
+  display: flex;
+  height: 10vh;
+  overflow-x: auto;
+  width: 100%;
+}
+.addClientRow form input {
+  box-sizing: border-box;
+  padding: 0.25rem;
+  width: 100%;
+}
+
+/*  Client Actions  */
+.clientActionsBar {
+  align-items: center;
+  background-color: white;
+  border-radius: 1rem;
+  display: flex;
+  gap: 1rem;
+  min-width: max-content;
+  padding: 1rem;
+}
+
+.clientActionsBar button {
+  cursor: pointer;
+  font-weight: bold;
+  padding: 0.5rem 1rem;
+}
+
+.newClientCell button, .clientActionsBar button {
+  cursor: pointer;
+  font-weight: bold;
+  padding: 0.5rem 1rem;
+  background-color: #4766ad;
+  color:white;
+}
+
+/* React Router Navigation Updates */
+.topnav {
+  display: flex !important;
+}
+
+.topnav a, .topnav .nav-button {
+  float: none !important;
+  display: block;
+  transition: background-color 0.3s;
+}
+
+/* App container styling for internal routing */
+.app {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+}
+
+/* React Resizable Panels Styling */
+.table-header-panel,
+.table-row-panel {
+  display: flex;
+  align-items: center;
+  height: 100%;
+  overflow: hidden;
+}
+
+.table-header-row,
+.table-row {
+  height: 40px;
+  width: 100%;
+}
+
+.table-header-row {
+  height: 40px;
+  background-color: #f8f9fa;
+  border-bottom: 2px solid #dee2e6;
+}
+
+/* Panel resize handle styling */
+[data-panel-resize-handle-enabled] {
+  background-color: #dee2e6;
+  width: 2px;
+  cursor: col-resize;
+  transition: all 0.2s;
+  opacity: 0.5;
+}
+
+[data-panel-resize-handle-enabled]:hover {
+  background-color: #007bff;
+  width: 4px;
+  opacity: 1;
+}
+
+[data-panel-resize-handle-enabled]:active {
+  background-color: #0056b3;
+  width: 4px;
+  opacity: 1;
+}
+
+/* Table panel content styling */
+.table-header-panel .table-header-cell,
+.table-row-panel .table-row-cell {
+  width: 100%;
+  height: 100%;
+  padding: 4px 8px;
+  display: flex;
+  align-items: center;
+  box-sizing: border-box;
+  font-size: 14px;
+}
+
+.table-header-panel .table-header-cell {
+  font-weight: bold;
+  background-color: #f8f9fa;
+  font-size: 13px;
+}
+
+.table-row-panel .table-row-cell {
+  border-bottom: 1px solid #dee2e6;
+}
+
+/* Maintain existing cell styling compatibility */
+.table-row-panel:hover .table-row-cell {
+  background-color: #f8f9fa;
+}
+
+/* Button states */
+.button-disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.button-enabled {
+  opacity: 1;
+  cursor: pointer;
+}
+
+/* Hidden elements */
+.hidden {
+  display: none;
+}
+
+/* Import message */
+.import-message {
+  padding: 10px;
+  border-radius: 5px;
+  margin-bottom: 10px;
+}
+
+.import-message.success {
+  background: #d4edda;
+  border: 1px solid #c3e6cb;
+  color: #155724;
+}
+
+.import-message.error {
+  background: #f8d7da;
+  border: 1px solid #f5c6cb;
+  color: #721c24;
+}
+
+/* Dynamic table cell widths */
+.table-cell-dynamic {
+  width: var(--cell-width);
+}
+
+.table-header-dynamic {
+  width: var(--header-width);
+}
+

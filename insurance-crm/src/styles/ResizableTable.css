@@ -1,0 +1,75 @@
+/* React Resizable Panels CSS */
+
+.resizable-panel-group {
+  height: 40px;
+  width: 100%;
+}
+
+.resizable-panel {
+  display: flex;
+  align-items: center;
+  padding: 8px;
+  overflow: hidden;
+  border-right: 1px solid #dee2e6;
+}
+
+.resizable-panel:last-child {
+  border-right: none;
+}
+
+.panel-content {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  font-size: 14px;
+}
+
+.header-panel {
+  background-color: #f8f9fa;
+  font-weight: bold;
+  height: 40px;
+  border-bottom: 2px solid #dee2e6;
+}
+
+.row-panel {
+  height: 40px;
+  border-bottom: 1px solid #dee2e6;
+}
+
+.row-panel:hover {
+  background-color: #f8f9fa;
+}
+
+/* Custom resize handle styling for react-resizable-panels */
+[data-panel-resize-handle-enabled] {
+  width: 4px;
+  background: #dee2e6;
+  cursor: col-resize;
+  transition: background-color 0.2s;
+}
+
+[data-panel-resize-handle-enabled]:hover {
+  background: #007bff;
+}
+
+[data-panel-resize-handle-enabled]:active {
+  background: #0056b3;
+}
+
+/* Ensure panels fill their containers */
+.resizable-panel-group > [data-panel] {
+  min-width: 0;
+}
+
+/* Table structure */
+.resizable-table-container {
+  width: 100%;
+  border: 1px solid #dee2e6;
+  border-radius: 4px;
+  overflow: hidden;
+}
+
+.table-rows-container {
+  max-height: 400px;
+  overflow-y: auto;
+}

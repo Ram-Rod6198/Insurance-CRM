@@ -1,0 +1,225 @@
+/* React Table Styling */
+
+.react-table-container {
+  width: 100%;
+  border: 1px solid #dee2e6;
+  border-radius: 8px;
+  overflow: hidden;
+  background: white;
+  box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+}
+
+.react-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 14px;
+}
+
+.react-table thead {
+  background-color: #f8f9fa;
+  position: sticky;
+  top: 0;
+  z-index: 10;
+}
+
+.react-table th {
+  padding: 12px 8px;
+  text-align: left;
+  font-weight: 600;
+  color: #495057;
+  border-bottom: 2px solid #dee2e6;
+  border-right: 1px solid #dee2e6;
+  position: relative;
+  user-select: none;
+  cursor: pointer;
+  transition: background-color 0.2s;
+  padding-right: 16px;
+}
+
+.react-table th:hover {
+  background-color: #e9ecef;
+}
+
+.react-table th:last-child {
+  border-right: none;
+}
+
+.react-table th.sortable {
+  cursor: pointer;
+}
+
+/* Prevent sorting cursor when hovering over resizer */
+.react-table th:has(.resizer:hover) {
+  cursor: default;
+}
+
+.react-table th .sort-indicator {
+  margin-left: 4px;
+  opacity: 0.5;
+}
+
+.react-table th.sorted .sort-indicator {
+  opacity: 1;
+  font-weight: bold;
+}
+
+.react-table td {
+  padding: 8px;
+  border-bottom: 1px solid #dee2e6;
+  border-right: 1px solid #dee2e6;
+  vertical-align: middle;
+}
+
+.react-table td:last-child {
+  border-right: none;
+}
+
+.react-table tbody tr:hover {
+  background-color: #f8f9fa;
+}
+
+.react-table tbody tr:nth-child(even) {
+  background-color: #fdfdfe;
+}
+
+.react-table tbody tr:nth-child(even):hover {
+  background-color: #f8f9fa;
+}
+
+/* Column resizing */
+.react-table th .resizer {
+  position: absolute;
+  right: 0;
+  top: 0;
+  height: 100%;
+  width: 8px;
+  background: rgba(0, 0, 0, 0.1);
+  cursor: col-resize;
+  user-select: none;
+  touch-action: none;
+  opacity: 0;
+  transition: opacity 0.2s;
+  z-index: 1;
+}
+
+.react-table th:hover .resizer {
+  opacity: 1;
+  background: rgba(0, 123, 255, 0.3);
+}
+
+.react-table th .resizer.isResizing {
+  background: #007bff;
+  opacity: 1;
+  width: 4px;
+}
+
+.react-table th .resizer:hover {
+  background: #007bff;
+  opacity: 1;
+}
+
+/* Pagination controls */
+.pagination-container {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 12px 16px;
+  background-color: #f8f9fa;
+  border-top: 1px solid #dee2e6;
+  flex-shrink: 0;
+}
+
+.pagination-info {
+  font-size: 14px;
+  color: #6c757d;
+}
+
+.pagination-controls {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+}
+
+.pagination-button {
+  padding: 6px 12px;
+  border: 1px solid #dee2e6;
+  background: white;
+  color: #495057;
+  border-radius: 4px;
+  cursor: pointer;
+  font-size: 14px;
+  transition: all 0.2s;
+}
+
+.pagination-button:hover:not(:disabled) {
+  background-color: #e9ecef;
+  border-color: #adb5bd;
+}
+
+.pagination-button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.page-size-select {
+  padding: 6px 8px;
+  border: 1px solid #dee2e6;
+  border-radius: 4px;
+  background: white;
+  font-size: 14px;
+}
+
+/* Global filter */
+.global-filter-container {
+  padding: 16px;
+  background-color: #f8f9fa;
+  border-bottom: 1px solid #dee2e6;
+  flex-shrink: 0;
+}
+
+.global-filter-input {
+  width: 100%;
+  padding: 8px 12px;
+  border: 1px solid #dee2e6;
+  border-radius: 4px;
+  font-size: 14px;
+  transition: border-color 0.2s;
+}
+
+.global-filter-input:focus {
+  outline: none;
+  border-color: #007bff;
+  box-shadow: 0 0 0 2px rgba(0, 123, 255, 0.25);
+}
+
+/* Checkbox styling */
+.select-checkbox {
+  width: 16px;
+  height: 16px;
+  cursor: pointer;
+}
+
+/* Table container with scroll */
+.table-scroll-container {
+  flex: 1;
+  overflow-y: auto;
+  overflow-x: auto;
+}
+
+/* Responsive design */
+@media (max-width: 768px) {
+  .react-table th,
+  .react-table td {
+    padding: 6px 4px;
+    font-size: 12px;
+  }
+  
+  .pagination-container {
+    flex-direction: column;
+    gap: 12px;
+    text-align: center;
+  }
+}
